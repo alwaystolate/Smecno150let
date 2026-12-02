@@ -96,6 +96,21 @@
     });
   });
 
+  // YouTube až po kliknutí
+  document.querySelectorAll('.yt-embed').forEach(function (box) {
+    var b = box.querySelector('button');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = 'Video Hasiči 1876 až 2026';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+
   // Rok v patičce
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
